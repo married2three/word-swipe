@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Rubik:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 72 90% 92%;
+    --foreground: 260 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 260 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 20% 15%;
+
+    --primary: 72 95% 68%;
+    --primary-foreground: 260 20% 15%;
+
+    --secondary: 245 100% 88%;
+    --secondary-foreground: 260 20% 15%;
+
+    --muted: 72 40% 85%;
+    --muted-foreground: 260 10% 40%;
+
+    --accent: 245 100% 88%;
+    --accent-foreground: 260 20% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 72 30% 80%;
+    --input: 72 30% 80%;
+    --ring: 72 95% 68%;
+
+    --radius: 1rem;
+
+    --tile: 40 60% 82%;
+    --tile-foreground: 30 40% 20%;
+    --tile-selected: 72 95% 68%;
+    --tile-border: 40 40% 65%;
+
+    --coin: 45 100% 55%;
+    --coin-foreground: 30 60% 20%;
+
+    --success: 145 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --font-display: 'Rubik', sans-serif;
+    --font-body: 'Fredoka', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 260 20% 10%;
+    --foreground: 72 90% 92%;
+    --card: 260 20% 14%;
+    --card-foreground: 72 90% 92%;
+    --popover: 260 20% 14%;
+    --popover-foreground: 72 90% 92%;
+    --primary: 72 95% 68%;
+    --primary-foreground: 260 20% 15%;
+    --secondary: 245 100% 88%;
+    --secondary-foreground: 260 20% 15%;
+    --muted: 260 15% 20%;
+    --muted-foreground: 260 10% 60%;
+    --accent: 245 100% 88%;
+    --accent-foreground: 260 20% 15%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 15% 25%;
+    --input: 260 15% 25%;
+    --ring: 72 95% 68%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    max-height: 100vh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .game-shell,
+  .game-board,
+  .letter-grid-touch-lock,
+  .letter-grid-touch-lock * {
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .text-shadow-md {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+}
